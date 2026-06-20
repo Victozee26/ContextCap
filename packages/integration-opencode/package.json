@@ -1,0 +1,47 @@
+{
+  "name": "@contextcap/integration-opencode",
+  "version": "0.1.0",
+  "description": "OpenCode integration for ContextCap. Rewrites bash tool calls to route through the core engine via a tool.execute.before hook.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/plugin.js",
+  "types": "./dist/plugin.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js"
+    },
+    "./rewrite": {
+      "types": "./dist/rewrite.d.ts",
+      "import": "./dist/rewrite.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist .tsbuildinfo"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.17.8",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.9"
+  },
+  "peerDependencies": {
+    "@contextcap/core": "^0.1.0",
+    "@opencode-ai/plugin": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@contextcap/core": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "contextcap",
+    "opencode",
+    "integration"
+  ]
+}
