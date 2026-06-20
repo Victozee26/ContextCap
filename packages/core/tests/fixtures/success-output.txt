@@ -1,0 +1,4 @@
+All tests passed.
+
+Tests:       4 passed, 0 failed, 0 skipped
+Time:        1.2s

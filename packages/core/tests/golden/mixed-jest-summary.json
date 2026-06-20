@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "command": "npm test",
+  "exitCode": 1,
+  "logFile": "/tmp/fake/run-2026-01-01T00-00-00-000Z.log",
+  "counts": {
+    "pass": 2,
+    "fail": 2,
+    "skip": 6
+  },
+  "failures": [
+    "FAIL  src/utils/mul.test.js",
+    "● mul › multiplies two numbers",
+    "FAIL  src/utils/div.test.js",
+    "● div › divides by zero",
+    "Division by zero"
+  ],
+  "truncated": false,
+  "generatedAt": "2026-01-01T00:00:00.000Z"
+}

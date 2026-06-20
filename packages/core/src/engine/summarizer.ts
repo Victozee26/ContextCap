@@ -54,6 +54,8 @@ export interface SummarizeInput {
   adapter: CompiledAdapter;
   /** Override the cap from CLI/config. */
   maxFailureExcerpts?: number;
+  /** Override the generatedAt timestamp (for deterministic tests). */
+  generatedAt?: string;
 }
 
 /**
@@ -109,6 +111,6 @@ export function summarize(input: SummarizeInput): SummaryContract {
     },
     failures,
     truncated,
-    generatedAt: new Date().toISOString(),
+    generatedAt: input.generatedAt ?? new Date().toISOString(),
   };
 }

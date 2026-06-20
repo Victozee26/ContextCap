@@ -1,0 +1,22 @@
+PASS  src/utils/add.test.js
+PASS  src/utils/sub.test.js
+FAIL  src/utils/mul.test.js
+  ● mul › multiplies two numbers
+
+    expect(received).toBe(expected)
+
+    Received: 6
+    Expected: 7
+
+      5 | test('multiplies two numbers', () => {
+      6 |   expect(mul(2, 3)).toBe(7);
+        |          ^
+      7 | });
+
+FAIL  src/utils/div.test.js
+  ● div › divides by zero
+
+    Error: Division by zero
+      at div (src/utils/div.js:3:9)
+
+Tests:       2 passed, 2 failed, 6 skipped

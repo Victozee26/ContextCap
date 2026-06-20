@@ -4,14 +4,13 @@
   "description": "Language-agnostic regex fallback adapter. Ships with the core so it's useful on day one.",
   "patterns": {
     "failureLine": {
-      "regex": "(?:(?:^|\\s)(?:FAIL|fail|failing|error|exception|assertion)[s]?:?\\s*(.*))",
+      "regex": "^\\s*(?:FAIL\\b|FAILED\\b|✕|●|Error\\b|Exception\\b|AssertionError\\b|PANIC\\b)",
       "flags": "i",
-      "captureGroup": 1,
       "maxLength": 160
     },
     "passLine": {
-      "regex": "(?:\\b(?:\\d+)\\s+pass(?:ing|ed)?\\b)",
-      "flags": "i"
+      "regex": "^\\s*(?:PASS\\b|✓|ok\\b)",
+      "flags": "im"
     },
     "reason": {
       "regex": "(?:Error|Exception|AssertionError)\\b:?\\s*(.*)",
@@ -42,3 +41,4 @@
     "failureContextLines": 0
   }
 }
+

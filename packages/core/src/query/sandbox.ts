@@ -20,6 +20,7 @@ import { newestLogFile } from "../config/paths.js";
 export type SandboxError =
   | { kind: "empty" }
   | { kind: "absolute" }
+  | { kind: "homePrefix" }
   | { kind: "traversal" }
   | { kind: "notFound" }
   | { kind: "outsideLogDir"; resolved: string; logDir: string };
@@ -37,6 +38,8 @@ function sandboxMessage(e: SandboxError): string {
       return "no log id provided";
     case "absolute":
       return "absolute paths are not accepted; use a bare filename or 'latest'";
+    case "homePrefix":
+      return "home-dir paths ('~') are not accepted; use a bare filename or 'latest'";
     case "traversal":
       return "path traversal ('..') is not accepted";
     case "notFound":
@@ -63,6 +66,8 @@ export async function resolveLogId(
   }
 
   if (isAbsolute(logId)) throw new SandboxViolation({ kind: "absolute" });
+
+  if (logId.startsWith("~")) throw new SandboxViolation({ kind: "homePrefix" });
 
   // Reject any segment that escapes the directory.
   const clean = logId.replace(/^\.?\//, "");
