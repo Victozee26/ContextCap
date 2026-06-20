@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "name": "generic",
+  "description": "Language-agnostic regex fallback adapter. Ships with the core so it's useful on day one.",
+  "patterns": {
+    "failureLine": {
+      "regex": "(?:(?:^|\\s)(?:FAIL|fail|failing|error|exception|assertion)[s]?:?\\s*(.*))",
+      "flags": "i",
+      "captureGroup": 1,
+      "maxLength": 160
+    },
+    "passLine": {
+      "regex": "(?:\\b(?:\\d+)\\s+pass(?:ing|ed)?\\b)",
+      "flags": "i"
+    },
+    "reason": {
+      "regex": "(?:Error|Exception|AssertionError)\\b:?\\s*(.*)",
+      "flags": "i",
+      "captureGroup": 1,
+      "maxLength": 160
+    }
+  },
+  "counters": {
+    "pass": {
+      "regex": "(\\d+)\\s+pass(?:ing|ed)?",
+      "flags": "i",
+      "captureGroup": 1
+    },
+    "fail": {
+      "regex": "(\\d+)\\s+fail(?:ing|ed)?",
+      "flags": "i",
+      "captureGroup": 1
+    },
+    "skip": {
+      "regex": "(\\d+)\\s+skip(?:ping|ped)?",
+      "flags": "i",
+      "captureGroup": 1
+    }
+  },
+  "options": {
+    "maxFailureExcerpts": 10,
+    "failureContextLines": 0
+  }
+}
