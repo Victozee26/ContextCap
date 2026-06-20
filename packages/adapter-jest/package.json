@@ -1,0 +1,31 @@
+{
+  "name": "@contextcap/adapter-jest",
+  "version": "0.1.0",
+  "description": "ContextCap adapter for Jest test output. Pure data — no executable code.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/adapter.json",
+  "files": [
+    "src/adapter.json"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [
+    "contextcap",
+    "adapter",
+    "jest"
+  ],
+  "devDependencies": {
+    "vitest": "^4.1.9"
+  },
+  "peerDependencies": {
+    "@contextcap/core": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@contextcap/core": {
+      "optional": true
+    }
+  }
+}
+

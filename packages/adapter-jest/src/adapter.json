@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "name": "jest",
+  "description": "Adapter for Jest test runner output. Recognises FAIL/● markers, Error/AssertionError reasons, and the 'Tests: N passed, N failed, N skipped' summary line.",
+  "patterns": {
+    "failureLine": {
+      "regex": "^\\s*(?:FAIL\\b|✕|●)",
+      "flags": "im",
+      "maxLength": 200
+    },
+    "passLine": {
+      "regex": "^\\s*(?:PASS\\b|✓)",
+      "flags": "im"
+    },
+    "reason": {
+      "regex": "(?:AssertionError|Error)\\b:?\\s*(.*)",
+      "flags": "i",
+      "captureGroup": 1,
+      "maxLength": 200
+    }
+  },
+  "counters": {
+    "pass": {
+      "regex": "(\\d+)\\s+pass(?:ing|ed)?",
+      "flags": "i",
+      "captureGroup": 1
+    },
+    "fail": {
+      "regex": "(\\d+)\\s+fail(?:ing|ed)?",
+      "flags": "i",
+      "captureGroup": 1
+    },
+    "skip": {
+      "regex": "(\\d+)\\s+(?:skip|todo|todo)?",
+      "flags": "i",
+      "captureGroup": 1
+    }
+  },
+  "options": {
+    "maxFailureExcerpts": 10,
+    "failureContextLines": 0
+  }
+}
